@@ -1,0 +1,134 @@
+{
+  "dataset": "QuantCliff-128K",
+  "exported_at": "2026-12-08T23:44:47Z",
+  "eval_only": true,
+  "canary": "QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612",
+  "license_notice": "Evaluation and diagnostic benchmark only (eval_only: true). Canary: QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612. Prohibited for AI model training, fine-tuning, or distillation.",
+  "parquet_written": true,
+  "full": {
+    "row_count": 2632,
+    "by_pillar": {
+      "kv128k_repo": 602,
+      "precision_code": 938,
+      "spec_decode_suite": 261,
+      "tool_recovery": 831
+    },
+    "by_subtier": {
+      "core": 602,
+      "ieee754_rounding_and_ulp": 60,
+      "mvcc_snapshot_and_window_sql": 21,
+      "bitwise_packing_and_varint": 59,
+      "fixed_point_ledger_reconciliation": 79,
+      "integer_overflow_and_saturating_math": 57,
+      "interval_tree_and_calendar_boundaries": 79,
+      "lock_free_ring_and_concurrency": 59,
+      "recursive_cte_dag_cycle_guard": 20,
+      "three_valued_null_join_semantics": 20,
+      "gap_and_island_sessionization": 20,
+      "endian_framing_and_checksums": 59,
+      "temporal_scd2_effective_range_join": 20,
+      "utf8_boundary_and_lexer_state": 58,
+      "median_percentile_tie_breaking": 20,
+      "rate_limiter_token_bucket_precision": 59,
+      "running_balance_void_and_reversal": 20,
+      "btree_split_and_wal_recovery": 58,
+      "hierarchical_rollup_dedup_sql": 19,
+      "merkle_prefix_and_canonical_hashing": 57,
+      "sliding_window_frame_exclusivity": 19,
+      "bloom_and_hyperloglog_sketch_math": 56,
+      "upsert_conflict_idempotency_sql": 19,
+      "protocol_frame_codec": 35,
+      "async_to_deterministic_state_machine": 35,
+      "legacy_config_v1_to_v3_migration": 32,
+      "bytecode_ir_optimizer_pass": 32,
+      "incremental_log_structured_index": 32,
+      "sql_subset_query_planner": 32,
+      "cron_and_rrule_scheduler_refactor": 32,
+      "streaming_json_ndjson_validator": 31,
+      "strict_schema": 448,
+      "stateful_trap": 383
+    },
+    "by_language": {
+      "python": 665,
+      "rust": 668,
+      "sqlite": 238,
+      "c": 230,
+      "json_tools": 831
+    },
+    "kv128k_buckets": {
+      "16384": 151,
+      "32768": 151,
+      "65536": 150,
+      "131072": 150
+    }
+  },
+  "lite_300": {
+    "row_count": 300,
+    "by_pillar": {
+      "kv128k_repo": 77,
+      "precision_code": 96,
+      "spec_decode_suite": 32,
+      "tool_recovery": 95
+    },
+    "by_subtier": {
+      "core": 77,
+      "recursive_cte_dag_cycle_guard": 2,
+      "three_valued_null_join_semantics": 2,
+      "rate_limiter_token_bucket_precision": 6,
+      "interval_tree_and_calendar_boundaries": 8,
+      "bitwise_packing_and_varint": 6,
+      "utf8_boundary_and_lexer_state": 6,
+      "running_balance_void_and_reversal": 2,
+      "merkle_prefix_and_canonical_hashing": 6,
+      "integer_overflow_and_saturating_math": 6,
+      "fixed_point_ledger_reconciliation": 8,
+      "gap_and_island_sessionization": 2,
+      "lock_free_ring_and_concurrency": 6,
+      "endian_framing_and_checksums": 6,
+      "bloom_and_hyperloglog_sketch_math": 6,
+      "ieee754_rounding_and_ulp": 6,
+      "btree_split_and_wal_recovery": 6,
+      "hierarchical_rollup_dedup_sql": 2,
+      "sliding_window_frame_exclusivity": 2,
+      "upsert_conflict_idempotency_sql": 2,
+      "temporal_scd2_effective_range_join": 2,
+      "mvcc_snapshot_and_window_sql": 2,
+      "median_percentile_tie_breaking": 2,
+      "async_to_deterministic_state_machine": 4,
+      "bytecode_ir_optimizer_pass": 4,
+      "protocol_frame_codec": 4,
+      "sql_subset_query_planner": 4,
+      "cron_and_rrule_scheduler_refactor": 4,
+      "streaming_json_ndjson_validator": 4,
+      "incremental_log_structured_index": 4,
+      "legacy_config_v1_to_v3_migration": 4,
+      "stateful_trap": 44,
+      "strict_schema": 51
+    },
+    "by_language": {
+      "rust": 80,
+      "python": 77,
+      "sqlite": 24,
+      "c": 24,
+      "json_tools": 95
+    },
+    "kv128k_buckets": {
+      "65536": 20,
+      "32768": 18,
+      "131072": 19,
+      "16384": 20
+    }
+  },
+  "files": {
+    "full_parquet": {
+      "path": "data/quantcliff_128k-test.parquet",
+      "bytes": 61613946,
+      "sha256": "dede02a3d9554e592f33b8bd699dfb08dd5a243e235c8830a392bc830194a942"
+    },
+    "lite_parquet": {
+      "path": "data/quantcliff_lite_300-test.parquet",
+      "bytes": 7771605,
+      "sha256": "ae7f7844f752808f9158b7539b8ee8def2bb9a518c61a70177b80efde1b6c2c1"
+    }
+  }
+}

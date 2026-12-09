@@ -1,0 +1,48 @@
+{
+  "name": "QuantCliff-128K",
+  "eval_only": true,
+  "canary": "QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612",
+  "license_notice": "Evaluation and diagnostic benchmark only (eval_only: true). Canary: QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612. Prohibited for AI model training, fine-tuning, or distillation.",
+  "hf_dataset_viewer_configs": [
+    {
+      "config_name": "default",
+      "default": true,
+      "data_files": [
+        {
+          "split": "test",
+          "path": "data/quantcliff_128k-test.parquet"
+        }
+      ]
+    },
+    {
+      "config_name": "lite_300",
+      "data_files": [
+        {
+          "split": "test",
+          "path": "data/quantcliff_lite_300-test.parquet"
+        }
+      ]
+    }
+  ],
+  "verifiers_interface": {
+    "prompt_column": "prompt",
+    "info_columns": [
+      "task_id",
+      "pillar",
+      "subtier",
+      "language",
+      "starter_code",
+      "reference_solution",
+      "test_suite",
+      "tools_json",
+      "env_spec_json",
+      "context_bucket_tokens",
+      "needle_depth",
+      "metadata_json"
+    ],
+    "eval_only_column": "eval_only",
+    "canary_column": "canary",
+    "rubric": "quantcliff.verifiers_adapter:grade_completion",
+    "tool_rubric": "quantcliff.verifiers_adapter:grade_tool_trajectory"
+  }
+}

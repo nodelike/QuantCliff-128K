@@ -1,0 +1,66 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "quantcliff-128k"
+version = "0.1.0"
+description = "QuantCliff-128K: 2,632-task sandbox-verified benchmark probing quantization cliffs, 128K KV retention, tool-call recovery, and long-horizon coding"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.10"
+authors = [
+  { name = "nodelike" },
+]
+keywords = [
+  "llm-benchmark",
+  "quantization",
+  "long-context",
+  "local-llm",
+  "evaluation",
+  "datasets",
+]
+classifiers = [
+  "Development Status :: 4 - Beta",
+  "Intended Audience :: Developers",
+  "Intended Audience :: Science/Research",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Artificial Intelligence",
+]
+dependencies = []
+
+[project.optional-dependencies]
+parquet = [
+  "pyarrow>=15.0.0",
+]
+hf = [
+  "datasets>=2.18.0",
+  "huggingface-hub>=0.24.0",
+  "pyarrow>=15.0.0",
+]
+tokenizers = [
+  "tiktoken>=0.7.0",
+  "tokenizers>=0.19.0",
+]
+all = [
+  "datasets>=2.18.0",
+  "huggingface-hub>=0.24.0",
+  "pyarrow>=15.0.0",
+  "tiktoken>=0.7.0",
+  "tokenizers>=0.19.0",
+]
+
+[project.scripts]
+quantcliff = "quantcliff.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/nodelike/QuantCliff-128K"
+Repository = "https://github.com/nodelike/QuantCliff-128K"
+Dataset = "https://huggingface.co/datasets/nodelike/QuantCliff-128K"
+Lab = "https://github.com/nodelike/anumana"
+
+[tool.setuptools.packages.find]
+include = ["quantcliff*"]
