@@ -1,0 +1,1068 @@
+{
+  "benchmark": "QuantCliff-128K",
+  "eval_only": true,
+  "canary": "QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612",
+  "generated_at_utc": "2026-12-10T04:21:54Z",
+  "baseline_index": 0,
+  "baseline_label": "Qwen4-35B-A3B BF16 (GCP G4 96GB)",
+  "runs": [
+    {
+      "label": "Qwen4-35B-A3B BF16 (GCP G4 96GB)",
+      "model": "Qwen/Qwen4-35B-A3B",
+      "dataset": "results/quantcliff/release/data/quantcliff_lite_300-test.parquet",
+      "is_baseline": true,
+      "overall": {
+        "passed": 197,
+        "total": 300,
+        "pass_at_1": 0.6567,
+        "mean_decode_tps": 71.87,
+        "median_decode_tps": 71.93,
+        "mean_end_to_end_tps": 71.87,
+        "mean_infer_seconds": 50.765,
+        "total_infer_seconds": 15229.525,
+        "length_truncation_count": 36,
+        "length_truncation_rate": 0.12
+      },
+      "finish_reason_counts": {
+        "length": 36,
+        "stop": 261,
+        "tool_calls": 3
+      },
+      "by_pillar": {
+        "kv128k_repo": {
+          "passed": 71,
+          "total": 77,
+          "pass_at_1": 0.9221,
+          "median_decode_tps": 52.82,
+          "mean_infer_seconds": 35.45
+        },
+        "precision_code": {
+          "passed": 67,
+          "total": 96,
+          "pass_at_1": 0.6979,
+          "median_decode_tps": 86.52,
+          "mean_infer_seconds": 69.409
+        },
+        "spec_decode_suite": {
+          "passed": 8,
+          "total": 32,
+          "pass_at_1": 0.25,
+          "median_decode_tps": 86.02,
+          "mean_infer_seconds": 155.238
+        },
+        "tool_recovery": {
+          "passed": 51,
+          "total": 95,
+          "pass_at_1": 0.5368,
+          "median_decode_tps": 68.75,
+          "mean_infer_seconds": 9.148
+        }
+      },
+      "by_language": {
+        "c": {
+          "passed": 16,
+          "total": 24,
+          "pass_at_1": 0.6667,
+          "median_decode_tps": 86.66,
+          "mean_infer_seconds": 97.739
+        },
+        "json_tools": {
+          "passed": 51,
+          "total": 95,
+          "pass_at_1": 0.5368,
+          "median_decode_tps": 68.75,
+          "mean_infer_seconds": 9.148
+        },
+        "python": {
+          "passed": 52,
+          "total": 77,
+          "pass_at_1": 0.6753,
+          "median_decode_tps": 85.28,
+          "mean_infer_seconds": 71.947
+        },
+        "rust": {
+          "passed": 58,
+          "total": 80,
+          "pass_at_1": 0.725,
+          "median_decode_tps": 80.13,
+          "mean_infer_seconds": 70.168
+        },
+        "sqlite": {
+          "passed": 20,
+          "total": 24,
+          "pass_at_1": 0.8333,
+          "median_decode_tps": 85.76,
+          "mean_infer_seconds": 35.891
+        }
+      },
+      "by_kv128k_bucket": {
+        "16384": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 59.97,
+          "mean_infer_seconds": 28.595
+        },
+        "32768": {
+          "passed": 18,
+          "total": 18,
+          "pass_at_1": 1.0,
+          "median_decode_tps": 51.69,
+          "mean_infer_seconds": 34.836
+        },
+        "65536": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 55.08,
+          "mean_infer_seconds": 40.298
+        },
+        "131072": {
+          "passed": 16,
+          "total": 19,
+          "pass_at_1": 0.8421,
+          "median_decode_tps": 39.03,
+          "mean_infer_seconds": 38.143
+        }
+      },
+      "by_needle_depth": {
+        "0.10": {
+          "passed": 16,
+          "total": 19,
+          "pass_at_1": 0.8421,
+          "median_decode_tps": 46.49,
+          "mean_infer_seconds": 26.542
+        },
+        "0.35": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 47.76,
+          "mean_infer_seconds": 32.145
+        },
+        "0.65": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 54.16,
+          "mean_infer_seconds": 31.117
+        },
+        "0.90": {
+          "passed": 18,
+          "total": 18,
+          "pass_at_1": 1.0,
+          "median_decode_tps": 58.14,
+          "mean_infer_seconds": 53.338
+        }
+      },
+      "delta_vs_baseline": {
+        "overall_pp": 0.0,
+        "by_pillar_pp": {},
+        "by_kv128k_bucket_pp": {},
+        "by_needle_depth_pp": {},
+        "median_decode_tps_ratio": 1.0
+      }
+    },
+    {
+      "label": "Qwen4-35B-A3B FP8 (GCP G4 96GB)",
+      "model": "Qwen/Qwen4-35B-A3B-FP8",
+      "dataset": "results/quantcliff/release/data/quantcliff_lite_300-test.parquet",
+      "is_baseline": false,
+      "overall": {
+        "passed": 194,
+        "total": 300,
+        "pass_at_1": 0.6467,
+        "mean_decode_tps": 86.67,
+        "median_decode_tps": 89.51,
+        "mean_end_to_end_tps": 86.67,
+        "mean_infer_seconds": 41.355,
+        "total_infer_seconds": 12406.498,
+        "length_truncation_count": 29,
+        "length_truncation_rate": 0.0967
+      },
+      "finish_reason_counts": {
+        "length": 29,
+        "stop": 269,
+        "tool_calls": 2
+      },
+      "by_pillar": {
+        "kv128k_repo": {
+          "passed": 69,
+          "total": 77,
+          "pass_at_1": 0.8961,
+          "median_decode_tps": 54.57,
+          "mean_infer_seconds": 32.664
+        },
+        "precision_code": {
+          "passed": 69,
+          "total": 96,
+          "pass_at_1": 0.7188,
+          "median_decode_tps": 106.84,
+          "mean_infer_seconds": 52.238
+        },
+        "spec_decode_suite": {
+          "passed": 7,
+          "total": 32,
+          "pass_at_1": 0.2188,
+          "median_decode_tps": 106.52,
+          "mean_infer_seconds": 130.083
+        },
+        "tool_recovery": {
+          "passed": 49,
+          "total": 95,
+          "pass_at_1": 0.5158,
+          "median_decode_tps": 84.58,
+          "mean_infer_seconds": 7.514
+        }
+      },
+      "by_language": {
+        "c": {
+          "passed": 19,
+          "total": 24,
+          "pass_at_1": 0.7917,
+          "median_decode_tps": 107.22,
+          "mean_infer_seconds": 75.076
+        },
+        "json_tools": {
+          "passed": 49,
+          "total": 95,
+          "pass_at_1": 0.5158,
+          "median_decode_tps": 84.58,
+          "mean_infer_seconds": 7.514
+        },
+        "python": {
+          "passed": 54,
+          "total": 77,
+          "pass_at_1": 0.7013,
+          "median_decode_tps": 104.88,
+          "mean_infer_seconds": 58.761
+        },
+        "rust": {
+          "passed": 51,
+          "total": 80,
+          "pass_at_1": 0.6375,
+          "median_decode_tps": 99.72,
+          "mean_infer_seconds": 59.261
+        },
+        "sqlite": {
+          "passed": 21,
+          "total": 24,
+          "pass_at_1": 0.875,
+          "median_decode_tps": 106.03,
+          "mean_infer_seconds": 26.055
+        }
+      },
+      "by_kv128k_bucket": {
+        "16384": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 57.84,
+          "mean_infer_seconds": 25.15
+        },
+        "32768": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444,
+          "median_decode_tps": 67.8,
+          "mean_infer_seconds": 36.023
+        },
+        "65536": {
+          "passed": 17,
+          "total": 20,
+          "pass_at_1": 0.85,
+          "median_decode_tps": 57.4,
+          "mean_infer_seconds": 36.618
+        },
+        "131072": {
+          "passed": 17,
+          "total": 19,
+          "pass_at_1": 0.8947,
+          "median_decode_tps": 42.12,
+          "mean_infer_seconds": 33.231
+        }
+      },
+      "by_needle_depth": {
+        "0.10": {
+          "passed": 17,
+          "total": 19,
+          "pass_at_1": 0.8947,
+          "median_decode_tps": 50.68,
+          "mean_infer_seconds": 32.88
+        },
+        "0.35": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 54.64,
+          "mean_infer_seconds": 36.953
+        },
+        "0.65": {
+          "passed": 17,
+          "total": 20,
+          "pass_at_1": 0.85,
+          "median_decode_tps": 56.41,
+          "mean_infer_seconds": 22.178
+        },
+        "0.90": {
+          "passed": 16,
+          "total": 18,
+          "pass_at_1": 0.8889,
+          "median_decode_tps": 60.5,
+          "mean_infer_seconds": 39.324
+        }
+      },
+      "delta_vs_baseline": {
+        "overall_pp": -1.0,
+        "by_pillar_pp": {
+          "kv128k_repo": -2.6,
+          "precision_code": 2.09,
+          "spec_decode_suite": -3.12,
+          "tool_recovery": -2.1
+        },
+        "by_kv128k_bucket_pp": {
+          "16384": -5.0,
+          "32768": -5.56,
+          "65536": -5.0,
+          "131072": 5.26
+        },
+        "by_needle_depth_pp": {
+          "0.10": 5.26,
+          "0.35": 0.0,
+          "0.65": -5.0,
+          "0.90": -11.11
+        },
+        "median_decode_tps_ratio": 1.24,
+        "paired_overlap": {
+          "shared_tasks": 300,
+          "both_pass": 174,
+          "both_fail": 83,
+          "regressions_baseline_only_pass": 23,
+          "improvements_candidate_only_pass": 20,
+          "net_task_delta": -3
+        }
+      }
+    },
+    {
+      "label": "Qwen4-35B-A3B NVFP4 (GCP G4 96GB)",
+      "model": "RadixArk/Qwen4-35B-A3B-NVFP4",
+      "dataset": "results/quantcliff/release/data/quantcliff_lite_300-test.parquet",
+      "is_baseline": false,
+      "overall": {
+        "passed": 195,
+        "total": 300,
+        "pass_at_1": 0.65,
+        "mean_decode_tps": 89.31,
+        "median_decode_tps": 90.93,
+        "mean_end_to_end_tps": 89.31,
+        "mean_infer_seconds": 39.683,
+        "total_infer_seconds": 11904.905,
+        "length_truncation_count": 34,
+        "length_truncation_rate": 0.1133
+      },
+      "finish_reason_counts": {
+        "length": 34,
+        "stop": 263,
+        "tool_calls": 3
+      },
+      "by_pillar": {
+        "kv128k_repo": {
+          "passed": 71,
+          "total": 77,
+          "pass_at_1": 0.9221,
+          "median_decode_tps": 57.4,
+          "mean_infer_seconds": 28.098
+        },
+        "precision_code": {
+          "passed": 67,
+          "total": 96,
+          "pass_at_1": 0.6979,
+          "median_decode_tps": 111.05,
+          "mean_infer_seconds": 53.074
+        },
+        "spec_decode_suite": {
+          "passed": 5,
+          "total": 32,
+          "pass_at_1": 0.1562,
+          "median_decode_tps": 110.93,
+          "mean_infer_seconds": 124.079
+        },
+        "tool_recovery": {
+          "passed": 52,
+          "total": 95,
+          "pass_at_1": 0.5474,
+          "median_decode_tps": 86.6,
+          "mean_infer_seconds": 7.113
+        }
+      },
+      "by_language": {
+        "c": {
+          "passed": 14,
+          "total": 24,
+          "pass_at_1": 0.5833,
+          "median_decode_tps": 111.53,
+          "mean_infer_seconds": 76.42
+        },
+        "json_tools": {
+          "passed": 52,
+          "total": 95,
+          "pass_at_1": 0.5474,
+          "median_decode_tps": 86.6,
+          "mean_infer_seconds": 7.113
+        },
+        "python": {
+          "passed": 56,
+          "total": 77,
+          "pass_at_1": 0.7273,
+          "median_decode_tps": 108.56,
+          "mean_infer_seconds": 53.121
+        },
+        "rust": {
+          "passed": 51,
+          "total": 80,
+          "pass_at_1": 0.6375,
+          "median_decode_tps": 103.62,
+          "mean_infer_seconds": 58.07
+        },
+        "sqlite": {
+          "passed": 22,
+          "total": 24,
+          "pass_at_1": 0.9167,
+          "median_decode_tps": 110.03,
+          "mean_infer_seconds": 27.466
+        }
+      },
+      "by_kv128k_bucket": {
+        "16384": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 59.53,
+          "mean_infer_seconds": 31.257
+        },
+        "32768": {
+          "passed": 18,
+          "total": 18,
+          "pass_at_1": 1.0,
+          "median_decode_tps": 60.66,
+          "mean_infer_seconds": 25.271
+        },
+        "65536": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 58.65,
+          "mean_infer_seconds": 25.859
+        },
+        "131072": {
+          "passed": 17,
+          "total": 19,
+          "pass_at_1": 0.8947,
+          "median_decode_tps": 41.38,
+          "mean_infer_seconds": 29.809
+        }
+      },
+      "by_needle_depth": {
+        "0.10": {
+          "passed": 17,
+          "total": 19,
+          "pass_at_1": 0.8947,
+          "median_decode_tps": 57.73,
+          "mean_infer_seconds": 26.436
+        },
+        "0.35": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 58.11,
+          "mean_infer_seconds": 39.527
+        },
+        "0.65": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 58.61,
+          "mean_infer_seconds": 19.862
+        },
+        "0.90": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444,
+          "median_decode_tps": 50.89,
+          "mean_infer_seconds": 26.307
+        }
+      },
+      "delta_vs_baseline": {
+        "overall_pp": -0.67,
+        "by_pillar_pp": {
+          "kv128k_repo": 0.0,
+          "precision_code": 0.0,
+          "spec_decode_suite": -9.38,
+          "tool_recovery": 1.06
+        },
+        "by_kv128k_bucket_pp": {
+          "16384": -5.0,
+          "32768": 0.0,
+          "65536": 0.0,
+          "131072": 5.26
+        },
+        "by_needle_depth_pp": {
+          "0.10": 5.26,
+          "0.35": -5.0,
+          "0.65": 5.0,
+          "0.90": -5.56
+        },
+        "median_decode_tps_ratio": 1.26,
+        "paired_overlap": {
+          "shared_tasks": 300,
+          "both_pass": 173,
+          "both_fail": 81,
+          "regressions_baseline_only_pass": 24,
+          "improvements_candidate_only_pass": 22,
+          "net_task_delta": -2
+        }
+      }
+    },
+    {
+      "label": "Qwen4-35B-A3B GGUF UD-Q4_K_M (GCP G4 96GB)",
+      "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M",
+      "dataset": "results/quantcliff/release/data/quantcliff_lite_300-test.parquet",
+      "is_baseline": false,
+      "overall": {
+        "passed": 192,
+        "total": 300,
+        "pass_at_1": 0.64,
+        "mean_decode_tps": 70.75,
+        "median_decode_tps": 78.88,
+        "mean_end_to_end_tps": 64.14,
+        "mean_infer_seconds": 59.048,
+        "total_infer_seconds": 17714.331,
+        "length_truncation_count": 33,
+        "length_truncation_rate": 0.11
+      },
+      "finish_reason_counts": {
+        "length": 33,
+        "stop": 266,
+        "tool_calls": 1
+      },
+      "by_pillar": {
+        "kv128k_repo": {
+          "passed": 73,
+          "total": 77,
+          "pass_at_1": 0.9481,
+          "median_decode_tps": 30.27,
+          "mean_infer_seconds": 74.014
+        },
+        "precision_code": {
+          "passed": 67,
+          "total": 96,
+          "pass_at_1": 0.6979,
+          "median_decode_tps": 92.53,
+          "mean_infer_seconds": 63.741
+        },
+        "spec_decode_suite": {
+          "passed": 2,
+          "total": 32,
+          "pass_at_1": 0.0625,
+          "median_decode_tps": 91.92,
+          "mean_infer_seconds": 151.685
+        },
+        "tool_recovery": {
+          "passed": 50,
+          "total": 95,
+          "pass_at_1": 0.5263,
+          "median_decode_tps": 68.23,
+          "mean_infer_seconds": 10.97
+        }
+      },
+      "by_language": {
+        "c": {
+          "passed": 17,
+          "total": 24,
+          "pass_at_1": 0.7083,
+          "median_decode_tps": 92.49,
+          "mean_infer_seconds": 94.951
+        },
+        "json_tools": {
+          "passed": 50,
+          "total": 95,
+          "pass_at_1": 0.5263,
+          "median_decode_tps": 68.23,
+          "mean_infer_seconds": 10.97
+        },
+        "python": {
+          "passed": 55,
+          "total": 77,
+          "pass_at_1": 0.7143,
+          "median_decode_tps": 85.07,
+          "mean_infer_seconds": 92.592
+        },
+        "rust": {
+          "passed": 48,
+          "total": 80,
+          "pass_at_1": 0.6,
+          "median_decode_tps": 77.51,
+          "mean_infer_seconds": 81.796
+        },
+        "sqlite": {
+          "passed": 22,
+          "total": 24,
+          "pass_at_1": 0.9167,
+          "median_decode_tps": 92.56,
+          "mean_infer_seconds": 30.002
+        }
+      },
+      "by_kv128k_bucket": {
+        "16384": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 26.79,
+          "mean_infer_seconds": 57.883
+        },
+        "32768": {
+          "passed": 18,
+          "total": 18,
+          "pass_at_1": 1.0,
+          "median_decode_tps": 40.97,
+          "mean_infer_seconds": 85.857
+        },
+        "65536": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 31.48,
+          "mean_infer_seconds": 80.206
+        },
+        "131072": {
+          "passed": 18,
+          "total": 19,
+          "pass_at_1": 0.9474,
+          "median_decode_tps": 25.28,
+          "mean_infer_seconds": 73.255
+        }
+      },
+      "by_needle_depth": {
+        "0.10": {
+          "passed": 18,
+          "total": 19,
+          "pass_at_1": 0.9474,
+          "median_decode_tps": 27.39,
+          "mean_infer_seconds": 76.895
+        },
+        "0.35": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 26.34,
+          "mean_infer_seconds": 89.087
+        },
+        "0.65": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 35.28,
+          "mean_infer_seconds": 46.368
+        },
+        "0.90": {
+          "passed": 18,
+          "total": 18,
+          "pass_at_1": 1.0,
+          "median_decode_tps": 27.73,
+          "mean_infer_seconds": 84.942
+        }
+      },
+      "delta_vs_baseline": {
+        "overall_pp": -1.67,
+        "by_pillar_pp": {
+          "kv128k_repo": 2.6,
+          "precision_code": 0.0,
+          "spec_decode_suite": -18.75,
+          "tool_recovery": -1.05
+        },
+        "by_kv128k_bucket_pp": {
+          "16384": 0.0,
+          "32768": 0.0,
+          "65536": 0.0,
+          "131072": 10.53
+        },
+        "by_needle_depth_pp": {
+          "0.10": 10.53,
+          "0.35": 0.0,
+          "0.65": 0.0,
+          "0.90": 0.0
+        },
+        "median_decode_tps_ratio": 1.1,
+        "paired_overlap": {
+          "shared_tasks": 300,
+          "both_pass": 174,
+          "both_fail": 85,
+          "regressions_baseline_only_pass": 23,
+          "improvements_candidate_only_pass": 18,
+          "net_task_delta": -5
+        }
+      }
+    },
+    {
+      "label": "Qwen4-35B-A3B oQ3e-mtp (M5 32GB, KV-affine8)",
+      "model": "qwen4",
+      "dataset": "results/quantcliff/release/data/quantcliff_lite_300-test.parquet",
+      "is_baseline": false,
+      "overall": {
+        "passed": 198,
+        "total": 300,
+        "pass_at_1": 0.66,
+        "mean_decode_tps": 49.52,
+        "median_decode_tps": 49.58,
+        "mean_end_to_end_tps": 33.73,
+        "mean_infer_seconds": 112.593,
+        "total_infer_seconds": 33777.96,
+        "length_truncation_count": 37,
+        "length_truncation_rate": 0.1233
+      },
+      "finish_reason_counts": {
+        "length": 37,
+        "none": 5,
+        "stop": 254,
+        "tool_calls": 4
+      },
+      "by_pillar": {
+        "kv128k_repo": {
+          "passed": 73,
+          "total": 77,
+          "pass_at_1": 0.9481,
+          "median_decode_tps": 43.5,
+          "mean_infer_seconds": 124.289
+        },
+        "precision_code": {
+          "passed": 69,
+          "total": 96,
+          "pass_at_1": 0.7188,
+          "median_decode_tps": 47.84,
+          "mean_infer_seconds": 142.046
+        },
+        "spec_decode_suite": {
+          "passed": 5,
+          "total": 32,
+          "pass_at_1": 0.1562,
+          "median_decode_tps": 48.2,
+          "mean_infer_seconds": 270.289
+        },
+        "tool_recovery": {
+          "passed": 51,
+          "total": 95,
+          "pass_at_1": 0.5368,
+          "median_decode_tps": 56.58,
+          "mean_infer_seconds": 20.231
+        }
+      },
+      "by_language": {
+        "c": {
+          "passed": 15,
+          "total": 24,
+          "pass_at_1": 0.625,
+          "median_decode_tps": 47.39,
+          "mean_infer_seconds": 203.764
+        },
+        "json_tools": {
+          "passed": 51,
+          "total": 95,
+          "pass_at_1": 0.5368,
+          "median_decode_tps": 56.58,
+          "mean_infer_seconds": 20.231
+        },
+        "python": {
+          "passed": 54,
+          "total": 77,
+          "pass_at_1": 0.7013,
+          "median_decode_tps": 45.59,
+          "mean_infer_seconds": 170.353
+        },
+        "rust": {
+          "passed": 58,
+          "total": 80,
+          "pass_at_1": 0.725,
+          "median_decode_tps": 47.7,
+          "mean_infer_seconds": 150.617
+        },
+        "sqlite": {
+          "passed": 20,
+          "total": 24,
+          "pass_at_1": 0.8333,
+          "median_decode_tps": 47.98,
+          "mean_infer_seconds": 74.964
+        }
+      },
+      "by_kv128k_bucket": {
+        "16384": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 49.06,
+          "mean_infer_seconds": 52.501
+        },
+        "32768": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444,
+          "median_decode_tps": 46.45,
+          "mean_infer_seconds": 82.962
+        },
+        "65536": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 41.37,
+          "mean_infer_seconds": 125.329
+        },
+        "131072": {
+          "passed": 18,
+          "total": 19,
+          "pass_at_1": 0.9474,
+          "median_decode_tps": 34.23,
+          "mean_infer_seconds": 237.915
+        }
+      },
+      "by_needle_depth": {
+        "0.10": {
+          "passed": 18,
+          "total": 19,
+          "pass_at_1": 0.9474,
+          "median_decode_tps": 42.89,
+          "mean_infer_seconds": 130.474
+        },
+        "0.35": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 42.58,
+          "mean_infer_seconds": 132.005
+        },
+        "0.65": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 44.14,
+          "mean_infer_seconds": 100.138
+        },
+        "0.90": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444,
+          "median_decode_tps": 44.7,
+          "mean_infer_seconds": 136.024
+        }
+      },
+      "delta_vs_baseline": {
+        "overall_pp": 0.33,
+        "by_pillar_pp": {
+          "kv128k_repo": 2.6,
+          "precision_code": 2.09,
+          "spec_decode_suite": -9.38,
+          "tool_recovery": 0.0
+        },
+        "by_kv128k_bucket_pp": {
+          "16384": 0.0,
+          "32768": -5.56,
+          "65536": 5.0,
+          "131072": 10.53
+        },
+        "by_needle_depth_pp": {
+          "0.10": 10.53,
+          "0.35": 0.0,
+          "0.65": 5.0,
+          "0.90": -5.56
+        },
+        "median_decode_tps_ratio": 0.69,
+        "paired_overlap": {
+          "shared_tasks": 300,
+          "both_pass": 179,
+          "both_fail": 84,
+          "regressions_baseline_only_pass": 18,
+          "improvements_candidate_only_pass": 19,
+          "net_task_delta": 1
+        }
+      }
+    },
+    {
+      "label": "Qwen4-35B-A3B GGUF UD-IQ2_XXS (GCP G4 96GB)",
+      "model": "unsloth/Qwen4-35B-A3B-GGUF:UD-IQ2_XXS",
+      "dataset": "results/quantcliff/release/data/quantcliff_lite_300-test.parquet",
+      "is_baseline": false,
+      "overall": {
+        "passed": 182,
+        "total": 300,
+        "pass_at_1": 0.6067,
+        "mean_decode_tps": 63.24,
+        "median_decode_tps": 69.22,
+        "mean_end_to_end_tps": 57.71,
+        "mean_infer_seconds": 61.27,
+        "total_infer_seconds": 18381.024,
+        "length_truncation_count": 33,
+        "length_truncation_rate": 0.11
+      },
+      "finish_reason_counts": {
+        "length": 33,
+        "stop": 266,
+        "tool_calls": 1
+      },
+      "by_pillar": {
+        "kv128k_repo": {
+          "passed": 71,
+          "total": 77,
+          "pass_at_1": 0.9221,
+          "median_decode_tps": 15.44,
+          "mean_infer_seconds": 83.546
+        },
+        "precision_code": {
+          "passed": 60,
+          "total": 96,
+          "pass_at_1": 0.625,
+          "median_decode_tps": 90.23,
+          "mean_infer_seconds": 65.634
+        },
+        "spec_decode_suite": {
+          "passed": 5,
+          "total": 32,
+          "pass_at_1": 0.1562,
+          "median_decode_tps": 90.96,
+          "mean_infer_seconds": 139.206
+        },
+        "tool_recovery": {
+          "passed": 46,
+          "total": 95,
+          "pass_at_1": 0.4842,
+          "median_decode_tps": 61.58,
+          "mean_infer_seconds": 12.552
+        }
+      },
+      "by_language": {
+        "c": {
+          "passed": 15,
+          "total": 24,
+          "pass_at_1": 0.625,
+          "median_decode_tps": 89.98,
+          "mean_infer_seconds": 85.191
+        },
+        "json_tools": {
+          "passed": 46,
+          "total": 95,
+          "pass_at_1": 0.4842,
+          "median_decode_tps": 61.58,
+          "mean_infer_seconds": 12.552
+        },
+        "python": {
+          "passed": 52,
+          "total": 77,
+          "pass_at_1": 0.6753,
+          "median_decode_tps": 78.7,
+          "mean_infer_seconds": 90.425
+        },
+        "rust": {
+          "passed": 52,
+          "total": 80,
+          "pass_at_1": 0.65,
+          "median_decode_tps": 70.89,
+          "mean_infer_seconds": 88.78
+        },
+        "sqlite": {
+          "passed": 17,
+          "total": 24,
+          "pass_at_1": 0.7083,
+          "median_decode_tps": 90.64,
+          "mean_infer_seconds": 44.951
+        }
+      },
+      "by_kv128k_bucket": {
+        "16384": {
+          "passed": 19,
+          "total": 20,
+          "pass_at_1": 0.95,
+          "median_decode_tps": 13.42,
+          "mean_infer_seconds": 70.912
+        },
+        "32768": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444,
+          "median_decode_tps": 18.51,
+          "mean_infer_seconds": 70.287
+        },
+        "65536": {
+          "passed": 17,
+          "total": 20,
+          "pass_at_1": 0.85,
+          "median_decode_tps": 15.57,
+          "mean_infer_seconds": 86.016
+        },
+        "131072": {
+          "passed": 18,
+          "total": 19,
+          "pass_at_1": 0.9474,
+          "median_decode_tps": 14.09,
+          "mean_infer_seconds": 106.808
+        }
+      },
+      "by_needle_depth": {
+        "0.10": {
+          "passed": 16,
+          "total": 19,
+          "pass_at_1": 0.8421,
+          "median_decode_tps": 14.25,
+          "mean_infer_seconds": 83.53
+        },
+        "0.35": {
+          "passed": 18,
+          "total": 20,
+          "pass_at_1": 0.9,
+          "median_decode_tps": 15.43,
+          "mean_infer_seconds": 82.624
+        },
+        "0.65": {
+          "passed": 20,
+          "total": 20,
+          "pass_at_1": 1.0,
+          "median_decode_tps": 15.24,
+          "mean_infer_seconds": 71.572
+        },
+        "0.90": {
+          "passed": 17,
+          "total": 18,
+          "pass_at_1": 0.9444,
+          "median_decode_tps": 16.01,
+          "mean_infer_seconds": 97.893
+        }
+      },
+      "delta_vs_baseline": {
+        "overall_pp": -5.0,
+        "by_pillar_pp": {
+          "kv128k_repo": 0.0,
+          "precision_code": -7.29,
+          "spec_decode_suite": -9.38,
+          "tool_recovery": -5.26
+        },
+        "by_kv128k_bucket_pp": {
+          "16384": 0.0,
+          "32768": -5.56,
+          "65536": -5.0,
+          "131072": 10.53
+        },
+        "by_needle_depth_pp": {
+          "0.10": 0.0,
+          "0.35": -5.0,
+          "0.65": 10.0,
+          "0.90": -5.56
+        },
+        "median_decode_tps_ratio": 0.96,
+        "paired_overlap": {
+          "shared_tasks": 300,
+          "both_pass": 167,
+          "both_fail": 88,
+          "regressions_baseline_only_pass": 30,
+          "improvements_candidate_only_pass": 15,
+          "net_task_delta": -15
+        }
+      }
+    }
+  ]
+}
