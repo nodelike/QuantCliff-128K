@@ -1,0 +1,21 @@
+# QuantCliff-128K
+
+> Deterministic 2,632-task (and stratified 300-task Lite-300) sandbox-verified benchmark for quantization cliffs, 128K KV-cache retention, multi-turn tool-call recovery, and long-horizon coding drift. Pure Python stdlib core. Strictly eval_only (`QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612`).
+
+## Agent Entry Points
+- [SKILL.md](SKILL.md): 60-line agent skill for Claude Code, Codex, Antigravity, OpenHands, autoresearch, and OpenEvolve.
+- [submissions/schema.json](submissions/schema.json): JSON Schema (v1.0.0) for zero-conflict 1 KB pointer PRs.
+- [submissions/README.md](submissions/README.md): Rules and 2-command submission workflow.
+- [submissions/](submissions/): Verified 1 KB pointer receipts (baselines, parity runs, cliffs, and falsified configs with pinned 40-char HF SHAs).
+
+## CLI Commands (Pure Stdlib)
+- `python3 -m quantcliff eval`: Run QuantCliff-Lite-300 or QuantCliff-128K against any OpenAI-compatible server with crash-proof JSONL checkpointing.
+- `python3 -m quantcliff diagnose`: Print Markdown Cliff Diagnostic Card (95% Wilson CIs, paired task-flip matrix, exact two-sided McNemar p-value, auto-verdict) and `--emit-submission` 1 KB pointer JSON.
+- `python3 -m quantcliff verify-submission`: Validate pointer schema, canary, `infra_aborts == 0`, 40-char SHAs, and optional `--trace <jsonl>` exact SHA-256 + pass@1 (`<= 1e-6` drift).
+- `python3 -m quantcliff export-eee`: Export QuantCliff reports or comparison JSONs into Every Eval Ever (`evaleval` v0.4.0) JSONL or Parquet rows.
+- `python3 -m quantcliff compare`: Build multi-run paired Markdown and JSON comparison tables.
+
+## Key Data and Verification
+- Dataset: https://huggingface.co/datasets/nodelike/QuantCliff-128K (`default`: 2,632 rows, `lite_300`: 300 rows)
+- Published curves: `results/qwen4_bpw_curve_compare.json`, `results/qwen4_kv_sweep_compare.json`
+- CI verifier: `.github/workflows/verify-submission.yml` ($0 CPU offline verification + `python3 -m unittest`)

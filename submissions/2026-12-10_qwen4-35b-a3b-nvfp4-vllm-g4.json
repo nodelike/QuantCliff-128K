@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "submission_id": "2026-12-10-qwen4-35b-a3b-nvfp4-gcp-g4-96gb",
+  "submitted_at_utc": "2026-12-10T02:18:57Z",
+  "submitter": "nodelike",
+  "eval_only": true,
+  "canary": "QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612",
+  "verdict": "PARITY",
+  "infra_aborts": 0,
+  "model": {
+    "label": "Qwen4-35B-A3B NVFP4 (GCP G4 96GB)",
+    "hf_repo": "RadixArk/Qwen4-35B-A3B-NVFP4",
+    "hf_revision": "b5e5f103d0413640b83981af5b9cb932fd0e6d53",
+    "quant_format": "NVFP4",
+    "kv_cache_dtype": "bf16"
+  },
+  "runtime": {
+    "engine": "vllm",
+    "hardware": "GCP G4 RTX PRO 6000 96GB",
+    "temperature": 0.0,
+    "max_model_len": 147456
+  },
+  "dataset": {
+    "hf_repo": "nodelike/QuantCliff-128K",
+    "hf_revision": "bb308042f32b615651ef723267a99b2637ee7dce",
+    "split": "lite_300"
+  },
+  "metrics": {
+    "passed": 195,
+    "total": 300,
+    "pass_at_1": 0.65,
+    "ci_95_low": 0.594439,
+    "ci_95_high": 0.701768,
+    "median_decode_tps": 90.93,
+    "by_pillar": {
+      "kv128k_repo": {
+        "passed": 71,
+        "total": 77,
+        "pass_at_1": 0.922078
+      },
+      "precision_code": {
+        "passed": 67,
+        "total": 96,
+        "pass_at_1": 0.697917
+      },
+      "spec_decode_suite": {
+        "passed": 5,
+        "total": 32,
+        "pass_at_1": 0.15625
+      },
+      "tool_recovery": {
+        "passed": 52,
+        "total": 95,
+        "pass_at_1": 0.547368
+      }
+    }
+  },
+  "artifacts": {
+    "trace_sha256": "03a5eb3fa7333bb522ac3ce23de5a91531448ddfb400375387d5a8e974e5cb7e",
+    "trace_url": "https://huggingface.co/datasets/nodelike/QuantCliff-128K/resolve/306665cfe112a2f87df06f3e1f8f5d0ccad87a2e/traces/qwen4_35b_a3b/qwen4_nvfp4_lite300.ckpt.jsonl"
+  },
+  "notes": "Within +/-2.5 pp parity band (-0.67 pp, exact McNemar p=0.8830, N=300). Sub-pillar shifts in spec_decode_suite have p >= 0.05 (insufficient power / not significant).",
+  "baseline": {
+    "label": "Qwen4-35B-A3B BF16 (GCP G4 96GB)",
+    "hf_repo": "Qwen/Qwen4-35B-A3B",
+    "hf_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8"
+  },
+  "paired_vs_baseline": {
+    "shared_tasks": 300,
+    "both_pass": 173,
+    "both_fail": 81,
+    "regressions": 24,
+    "improvements": 22,
+    "net_delta": -2,
+    "delta_pp": -0.666667,
+    "mcnemar_p": 0.88299591
+  },
+  "harness": {
+    "git_commit": "2d0677c35b4f530be40b56d62cdd2168ffc3d704"
+  }
+}

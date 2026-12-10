@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "submission_id": "2026-12-10-qwen4-35b-a3b-gguf-ud-iq2-xxs-gcp-g4-96gb",
+  "submitted_at_utc": "2026-12-10T04:21:07Z",
+  "submitter": "nodelike",
+  "eval_only": true,
+  "canary": "QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612",
+  "verdict": "CLIFF",
+  "infra_aborts": 0,
+  "model": {
+    "label": "Qwen4-35B-A3B GGUF UD-IQ2_XXS (GCP G4 96GB)",
+    "hf_repo": "unsloth/Qwen4-35B-A3B-GGUF",
+    "hf_revision": "3260a77d6f04ad2a5b227b1915b6a1d148140fad",
+    "quant_format": "GGUF-UD-IQ2_XXS",
+    "kv_cache_dtype": "f16"
+  },
+  "runtime": {
+    "engine": "llama.cpp",
+    "hardware": "GCP G4 RTX PRO 6000 96GB",
+    "temperature": 0.0,
+    "max_model_len": 147456
+  },
+  "dataset": {
+    "hf_repo": "nodelike/QuantCliff-128K",
+    "hf_revision": "bb308042f32b615651ef723267a99b2637ee7dce",
+    "split": "lite_300"
+  },
+  "metrics": {
+    "passed": 182,
+    "total": 300,
+    "pass_at_1": 0.606667,
+    "ci_95_low": 0.550375,
+    "ci_95_high": 0.660261,
+    "median_decode_tps": 69.22,
+    "by_pillar": {
+      "kv128k_repo": {
+        "passed": 71,
+        "total": 77,
+        "pass_at_1": 0.922078
+      },
+      "precision_code": {
+        "passed": 60,
+        "total": 96,
+        "pass_at_1": 0.625
+      },
+      "spec_decode_suite": {
+        "passed": 5,
+        "total": 32,
+        "pass_at_1": 0.15625
+      },
+      "tool_recovery": {
+        "passed": 46,
+        "total": 95,
+        "pass_at_1": 0.484211
+      }
+    }
+  },
+  "artifacts": {
+    "trace_sha256": "c24a81c08f7cf571f5c772acae335f2ff2a3fd68e367d2927805794276924c8d",
+    "trace_url": "https://huggingface.co/datasets/nodelike/QuantCliff-128K/resolve/306665cfe112a2f87df06f3e1f8f5d0ccad87a2e/traces/qwen4_35b_a3b/qwen4_gguf_iq2xxs_lite300.ckpt.jsonl"
+  },
+  "notes": "Statistically significant overall regression (-5.00 pp, b=30 vs c=15, exact McNemar p=0.0357 < 0.05).",
+  "baseline": {
+    "label": "Qwen4-35B-A3B BF16 (GCP G4 96GB)",
+    "hf_repo": "Qwen/Qwen4-35B-A3B",
+    "hf_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8"
+  },
+  "paired_vs_baseline": {
+    "shared_tasks": 300,
+    "both_pass": 167,
+    "both_fail": 88,
+    "regressions": 30,
+    "improvements": 15,
+    "net_delta": -15,
+    "delta_pp": -5.0,
+    "mcnemar_p": 0.0356978
+  },
+  "harness": {
+    "git_commit": "2d0677c35b4f530be40b56d62cdd2168ffc3d704"
+  }
+}

@@ -29,10 +29,20 @@ from .config import (
     WAVE_PROFILES,
     default_budget_for_wave,
 )
+from .diagnose import (
+    DEFAULT_DATASET_REPO,
+    DEFAULT_DATASET_REVISION,
+    build_submission_pointer,
+    diagnose_reports,
+    render_diagnostic_card,
+    suggest_submission_filename,
+)
 from .eval_runner import build_comparison_summary, render_comparison_markdown, run_eval_suite
+from .export_eee import DEFAULT_SOURCE_NAME, export_eee_records
 from .export_parquet import ParquetDependencyError, export_dataset
 from .prompts import build_wave_requests
 from .schemas import validate_qa_critic
+from .submissions import VALID_VERDICTS, verify_submission_file, verify_submissions_directory
 from .verifier import (
     ContaminationScanner,
     MinHashDeduplicator,
@@ -506,6 +516,184 @@ def cmd_compare(args: argparse.Namespace) -> int:
     return 0
 
 
+def cmd_diagnose(args: argparse.Namespace) -> int:
+    try:
+        base_rep = json.loads(Path(args.baseline).read_text(encoding="utf-8"))
+        cand_rep = json.loads(Path(args.candidate).read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"ERROR: failed to read report JSON: {exc}", file=sys.stderr)
+        return 2
+
+    diag = diagnose_reports(base_rep, cand_rep, alpha=float(args.alpha))
+    suggested_path = suggest_submission_filename(cand_rep)
+
+    emitted_path: str | None = None
+    emitted_pointer: dict[str, Any] | None = None
+    if args.emit_submission is not None:
+        emitted_pointer = build_submission_pointer(
+            diag,
+            cand_rep,
+            baseline_report=base_rep,
+            trace_path=args.trace,
+            candidate_path=args.candidate,
+            trace_url=args.trace_url or "",
+            model_hf_repo=args.model_repo,
+            model_hf_revision=args.model_sha,
+            baseline_hf_repo=args.baseline_repo,
+            baseline_hf_revision=args.baseline_sha,
+            dataset_hf_repo=args.dataset_repo,
+            dataset_hf_revision=args.dataset_sha,
+            engine=args.engine,
+            quant_format=args.quant_format,
+            kv_cache_dtype=args.kv_cache_dtype,
+            hardware=args.hardware,
+            submitter=args.submitter,
+            verdict_override=args.verdict,
+        )
+        if args.emit_submission == "-":
+            emitted_path = suggested_path
+        else:
+            target = Path(suggested_path if args.emit_submission == "__AUTO__" else args.emit_submission)
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(json.dumps(emitted_pointer, indent=2) + "\n", encoding="utf-8")
+            emitted_path = str(target)
+
+    card = render_diagnostic_card(diag, suggested_submission_path=emitted_path or suggested_path)
+    if args.emit_submission == "-" and emitted_pointer is not None:
+        card += (
+            f"\n### Pointer Submission JSON (`{suggested_path}`)\n\n"
+            "```json\n"
+            + json.dumps(emitted_pointer, indent=2)
+            + "\n```\n"
+        )
+
+    if args.out:
+        out_md = Path(args.out)
+        out_md.parent.mkdir(parents=True, exist_ok=True)
+        out_md.write_text(card, encoding="utf-8")
+    if args.json_out:
+        out_js = Path(args.json_out)
+        out_js.parent.mkdir(parents=True, exist_ok=True)
+        out_js.write_text(json.dumps(diag, indent=2) + "\n", encoding="utf-8")
+
+    print(card, end="")
+    if emitted_path and args.emit_submission != "-":
+        print(f"\nSaved pointer submission: {emitted_path}", file=sys.stderr)
+    return 0
+
+
+def cmd_verify_submission(args: argparse.Namespace) -> int:
+    dir_targets: list[Path] = []
+    file_targets: list[Path] = []
+
+    if args.dir:
+        dir_targets.append(Path(args.dir))
+    for raw in args.submissions or []:
+        p = Path(raw)
+        if p.is_dir():
+            dir_targets.append(p)
+        else:
+            file_targets.append(p)
+
+    if not dir_targets and not file_targets:
+        print("ERROR: provide --dir <submissions_dir> or one or more submission JSON files.", file=sys.stderr)
+        return 2
+
+    if args.trace and (dir_targets or len(file_targets) != 1):
+        print("ERROR: --trace can only be used when verifying a single submission JSON file.", file=sys.stderr)
+        return 2
+
+    if dir_targets and not file_targets and len(dir_targets) == 1:
+        dir_res = verify_submissions_directory(dir_targets[0], tolerance=float(args.tolerance))
+        all_ok = bool(dir_res["ok"])
+        if args.json:
+            print(json.dumps(dir_res, indent=2))
+        else:
+            for derr in dir_res["directory_errors"]:
+                print(f"[DIR FAIL] {derr}")
+            for res in dir_res["results"]:
+                status = "PASS" if res["ok"] else "FAIL"
+                verdict = res.get("verdict") or "unknown"
+                print(f"[{status}] {res['path']} (verdict={verdict}, {res.get('bytes', 0)} bytes)")
+                for err in res.get("errors") or []:
+                    print(f"  - {err}")
+        return 0 if all_ok else 1
+
+    all_ok = True
+    dir_errors: list[str] = []
+    results: list[dict[str, Any]] = []
+
+    for d in dir_targets:
+        dres = verify_submissions_directory(d, tolerance=float(args.tolerance))
+        if not dres["ok"]:
+            all_ok = False
+        dir_errors.extend(dres["directory_errors"])
+        results.extend(dres["results"])
+
+    if len(file_targets) > 1:
+        file_targets = [p for p in file_targets if p.name != "schema.json"]
+
+    for p in file_targets:
+        res = verify_submission_file(p, trace_path=args.trace, tolerance=float(args.tolerance))
+        results.append(res)
+        if not res["ok"]:
+            all_ok = False
+
+    if not results and not dir_errors:
+        print("ERROR: no submission JSON files to verify.", file=sys.stderr)
+        return 2
+
+    if args.json:
+        payload: dict[str, Any] = {"ok": all_ok, "results": results}
+        if dir_errors:
+            payload["directory_errors"] = dir_errors
+        print(json.dumps(payload, indent=2))
+    else:
+        for derr in dir_errors:
+            print(f"[DIR FAIL] {derr}")
+        for res in results:
+            status = "PASS" if res["ok"] else "FAIL"
+            verdict = res.get("verdict") or "unknown"
+            extra = ""
+            if "trace_verification" in res:
+                tv = res["trace_verification"]
+                extra = (
+                    f" | trace={tv['recomputed_passed']}/{tv['recomputed_total']} "
+                    f"(drift={tv['max_drift']})"
+                )
+            print(f"[{status}] {res['path']} (verdict={verdict}, {res.get('bytes', 0)} bytes){extra}")
+            for err in res.get("errors") or []:
+                print(f"  - {err}")
+
+    return 0 if all_ok else 1
+
+
+def cmd_export_eee(args: argparse.Namespace) -> int:
+    try:
+        manifest = export_eee_records(
+            args.input,
+            args.out,
+            level=args.level,
+            source_name=args.source_name,
+            source_type=args.source_type,
+        )
+    except ParquetDependencyError as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 2
+    except Exception as exc:
+        print(f"ERROR: {exc}", file=sys.stderr)
+        return 1
+
+    if args.json:
+        print(json.dumps(manifest, indent=2))
+    else:
+        print(
+            f"Exported {manifest['row_count']} Every Eval Ever ({manifest['level']}) row(s) "
+            f"[{manifest['format']}] -> {manifest['out_path']}"
+        )
+    return 0
+
+
 def cmd_eval(args: argparse.Namespace) -> int:
     if args.compare:
         reports = [json.loads(Path(p).read_text(encoding="utf-8")) for p in args.compare]
@@ -686,6 +874,64 @@ def build_parser() -> argparse.ArgumentParser:
     p_cmp.add_argument("--out-md", default=None, help="Output Markdown comparison report path")
     p_cmp.add_argument("--out-json", default=None, help="Output JSON comparison summary path")
     p_cmp.set_defaults(func=cmd_compare)
+
+    # diagnose
+    p_dg = sub.add_parser(
+        "diagnose",
+        help="Compute 95%% Wilson CIs, paired task-flip matrix, exact McNemar p-value, and Markdown Cliff Diagnostic Card",
+    )
+    p_dg.add_argument("--baseline", required=True, help="Baseline eval report JSON path")
+    p_dg.add_argument("--candidate", required=True, help="Candidate eval report JSON path")
+    p_dg.add_argument("--out", default=None, help="Optional output Markdown card path")
+    p_dg.add_argument("--json-out", default=None, help="Optional output structured diagnosis JSON path")
+    p_dg.add_argument("--alpha", type=float, default=0.05, help="Significance threshold for exact McNemar p (default: 0.05)")
+    p_dg.add_argument(
+        "--emit-submission",
+        nargs="?",
+        const="__AUTO__",
+        default=None,
+        help="Emit 1 KB pointer JSON (omit path for submissions/<date>_<slug>.json, or pass '-' to embed in stdout)",
+    )
+    p_dg.add_argument("--trace", default=None, help="Optional candidate trace JSONL to compute exact trace_sha256")
+    p_dg.add_argument("--trace-url", default=None, help="External HTTPS URL hosting the raw trace")
+    p_dg.add_argument("--model-repo", default=None, help="Candidate Hugging Face model repo ID")
+    p_dg.add_argument("--model-sha", default=None, help="Pinned 40-char HF commit SHA for candidate model")
+    p_dg.add_argument("--baseline-repo", default=None, help="Baseline Hugging Face model repo ID")
+    p_dg.add_argument("--baseline-sha", default=None, help="Pinned 40-char HF commit SHA for baseline model")
+    p_dg.add_argument("--dataset-repo", default=DEFAULT_DATASET_REPO, help="HF dataset repo ID")
+    p_dg.add_argument("--dataset-sha", default=DEFAULT_DATASET_REVISION, help="Pinned 40-char HF dataset commit SHA")
+    p_dg.add_argument("--engine", default="unknown", help="Inference engine (e.g. vllm, llama.cpp, oMLX, sglang)")
+    p_dg.add_argument("--quant-format", default="unknown", help="Weight quant format (e.g. NVFP4, GGUF-UD-Q4_K_M, MLX-oQ3e-mtp)")
+    p_dg.add_argument("--kv-cache-dtype", default="fp16", help="KV-cache precision (e.g. bf16, fp8, affine8, q4_0)")
+    p_dg.add_argument("--hardware", default="unknown", help="Hardware descriptor (e.g. 'Apple M5 32GB', 'GCP G4 96GB')")
+    p_dg.add_argument("--submitter", default="anonymous", help="GitHub or HF handle of submitter")
+    p_dg.add_argument("--verdict", default=None, choices=list(VALID_VERDICTS), help="Optional explicit verdict override")
+    p_dg.set_defaults(func=cmd_diagnose)
+
+    # verify-submission
+    p_vs = sub.add_parser(
+        "verify-submission",
+        help="Validate 1 KB pointer submission JSON(s) or a submissions/ directory offline with optional trace verification",
+    )
+    p_vs.add_argument("submissions", nargs="*", help="Submission JSON file(s) or submissions/ directory path")
+    p_vs.add_argument("--dir", default=None, help="Audit an entire submissions/ directory recursively")
+    p_vs.add_argument("--trace", default=None, help="Optional trace JSONL/JSON for exact offline SHA-256 and pass@1 verification")
+    p_vs.add_argument("--tolerance", type=float, default=1e-6, help="Max allowed pass@1 drift (default: 1e-6)")
+    p_vs.add_argument("--json", action="store_true", help="Emit JSON verification report")
+    p_vs.set_defaults(func=cmd_verify_submission)
+
+    # export-eee
+    p_ee = sub.add_parser(
+        "export-eee",
+        help="Export QuantCliff report/compare JSON(s) to Every Eval Ever (evaleval) normalized JSONL or Parquet",
+    )
+    p_ee.add_argument("--input", required=True, nargs="+", help="One or more QuantCliff report or comparison JSON files")
+    p_ee.add_argument("--out", required=True, help="Output .jsonl, .ndjson, or .parquet path")
+    p_ee.add_argument("--level", default="aggregate", choices=["aggregate", "instance"], help="Export granularity")
+    p_ee.add_argument("--source-name", default=DEFAULT_SOURCE_NAME, help="EEE source_name provenance tag")
+    p_ee.add_argument("--source-type", default="first_party", help="EEE source_type tag")
+    p_ee.add_argument("--json", action="store_true", help="Print export manifest as JSON")
+    p_ee.set_defaults(func=cmd_export_eee)
 
     return ap
 

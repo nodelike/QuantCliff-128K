@@ -1,0 +1,47 @@
+name: Verify QuantCliff Submissions
+
+on:
+  pull_request:
+    paths:
+      - "submissions/**"
+      - "quantcliff/**"
+      - "tests/**"
+      - ".github/workflows/verify-submission.yml"
+  push:
+    branches:
+      - main
+    paths:
+      - "submissions/**"
+      - "quantcliff/**"
+      - "tests/**"
+      - ".github/workflows/verify-submission.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  offline-cpu-verify:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12 (stdlib only, zero pip install)
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Verify all 1 KB pointer submissions offline ($0 CPU)
+        run: |
+          python3 -m quantcliff verify-submission --dir submissions
+
+      - name: Verify Every Eval Ever JSONL export on published curves
+        run: |
+          python3 -m quantcliff export-eee \
+            --input results/qwen4_bpw_curve_compare.json results/qwen4_kv_sweep_compare.json \
+            --out /tmp/quantcliff_eee_ci.jsonl
+
+      - name: Run full stdlib unittest suite
+        run: |
+          python3 -m unittest discover -s tests -v

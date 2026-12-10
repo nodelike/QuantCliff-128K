@@ -1,0 +1,66 @@
+{
+  "schema_version": "1.0.0",
+  "submission_id": "2026-12-09-qwen4-35b-a3b-bf16-gcp-g4-96gb",
+  "submitted_at_utc": "2026-12-09T22:18:51Z",
+  "submitter": "nodelike",
+  "eval_only": true,
+  "canary": "QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612",
+  "verdict": "BASELINE",
+  "infra_aborts": 0,
+  "model": {
+    "label": "Qwen4-35B-A3B BF16 (GCP G4 96GB)",
+    "hf_repo": "Qwen/Qwen4-35B-A3B",
+    "hf_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8",
+    "quant_format": "BF16",
+    "kv_cache_dtype": "bf16"
+  },
+  "runtime": {
+    "engine": "vllm",
+    "hardware": "GCP G4 RTX PRO 6000 96GB",
+    "temperature": 0.0,
+    "max_model_len": 147456
+  },
+  "dataset": {
+    "hf_repo": "nodelike/QuantCliff-128K",
+    "hf_revision": "bb308042f32b615651ef723267a99b2637ee7dce",
+    "split": "lite_300"
+  },
+  "metrics": {
+    "passed": 197,
+    "total": 300,
+    "pass_at_1": 0.656667,
+    "ci_95_low": 0.60126,
+    "ci_95_high": 0.708112,
+    "median_decode_tps": 71.93,
+    "by_pillar": {
+      "kv128k_repo": {
+        "passed": 71,
+        "total": 77,
+        "pass_at_1": 0.922078
+      },
+      "precision_code": {
+        "passed": 67,
+        "total": 96,
+        "pass_at_1": 0.697917
+      },
+      "spec_decode_suite": {
+        "passed": 8,
+        "total": 32,
+        "pass_at_1": 0.25
+      },
+      "tool_recovery": {
+        "passed": 51,
+        "total": 95,
+        "pass_at_1": 0.536842
+      }
+    }
+  },
+  "artifacts": {
+    "trace_sha256": "3000bd87f62acafbdcf350585646270dde1e8b505e845475e2971ae232fde6d3",
+    "trace_url": "https://huggingface.co/datasets/nodelike/QuantCliff-128K/resolve/306665cfe112a2f87df06f3e1f8f5d0ccad87a2e/traces/qwen4_35b_a3b/qwen4_bf16_lite300.ckpt.jsonl"
+  },
+  "notes": "Full-precision BF16 reference baseline on QuantCliff-Lite-300 (300/300 tasks, 0 infra aborts).",
+  "harness": {
+    "git_commit": "2d0677c35b4f530be40b56d62cdd2168ffc3d704"
+  }
+}

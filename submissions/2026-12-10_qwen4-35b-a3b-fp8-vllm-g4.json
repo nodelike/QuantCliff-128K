@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "submission_id": "2026-12-10-qwen4-35b-a3b-fp8-gcp-g4-96gb",
+  "submitted_at_utc": "2026-12-10T01:26:16Z",
+  "submitter": "nodelike",
+  "eval_only": true,
+  "canary": "QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612",
+  "verdict": "PARITY",
+  "infra_aborts": 0,
+  "model": {
+    "label": "Qwen4-35B-A3B FP8 (GCP G4 96GB)",
+    "hf_repo": "Qwen/Qwen4-35B-A3B-FP8",
+    "hf_revision": "96ea0a8503cae69ab63ba4710bce595e50d2998e",
+    "quant_format": "FP8",
+    "kv_cache_dtype": "bf16"
+  },
+  "runtime": {
+    "engine": "vllm",
+    "hardware": "GCP G4 RTX PRO 6000 96GB",
+    "temperature": 0.0,
+    "max_model_len": 147456
+  },
+  "dataset": {
+    "hf_repo": "nodelike/QuantCliff-128K",
+    "hf_revision": "bb308042f32b615651ef723267a99b2637ee7dce",
+    "split": "lite_300"
+  },
+  "metrics": {
+    "passed": 194,
+    "total": 300,
+    "pass_at_1": 0.646667,
+    "ci_95_low": 0.591033,
+    "ci_95_high": 0.698592,
+    "median_decode_tps": 89.51,
+    "by_pillar": {
+      "kv128k_repo": {
+        "passed": 69,
+        "total": 77,
+        "pass_at_1": 0.896104
+      },
+      "precision_code": {
+        "passed": 69,
+        "total": 96,
+        "pass_at_1": 0.71875
+      },
+      "spec_decode_suite": {
+        "passed": 7,
+        "total": 32,
+        "pass_at_1": 0.21875
+      },
+      "tool_recovery": {
+        "passed": 49,
+        "total": 95,
+        "pass_at_1": 0.515789
+      }
+    }
+  },
+  "artifacts": {
+    "trace_sha256": "5d96347b4b4ea35be105593df97e5eca3859a9b298ef90e97cf07bb94680b590",
+    "trace_url": "https://huggingface.co/datasets/nodelike/QuantCliff-128K/resolve/306665cfe112a2f87df06f3e1f8f5d0ccad87a2e/traces/qwen4_35b_a3b/qwen4_fp8_lite300.ckpt.jsonl"
+  },
+  "notes": "Within +/-2.5 pp parity band (-1.00 pp, exact McNemar p=0.7608, N=300).",
+  "baseline": {
+    "label": "Qwen4-35B-A3B BF16 (GCP G4 96GB)",
+    "hf_repo": "Qwen/Qwen4-35B-A3B",
+    "hf_revision": "c93e56b88723044caa5fb44d752795e41f7a0cc8"
+  },
+  "paired_vs_baseline": {
+    "shared_tasks": 300,
+    "both_pass": 174,
+    "both_fail": 83,
+    "regressions": 23,
+    "improvements": 20,
+    "net_delta": -3,
+    "delta_pp": -1.0,
+    "mcnemar_p": 0.76079164
+  },
+  "harness": {
+    "git_commit": "2d0677c35b4f530be40b56d62cdd2168ffc3d704"
+  }
+}

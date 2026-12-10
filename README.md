@@ -5,6 +5,7 @@ Most quantization evals stop at 512-token perplexity or a single aggregate score
 - **Hugging Face Dataset (`CC-BY-4.0`, `eval_only: true`):** [huggingface.co/datasets/nodelike/QuantCliff-128K](https://huggingface.co/datasets/nodelike/QuantCliff-128K) (`default`: 2,632 rows, `lite_300`: 300 rows)
 - **Inference Lab & Hardware Recipes:** [github.com/nodelike/anumana](https://github.com/nodelike/anumana)
 - **Raw Comparison Tables:** [6-Point BPW Curve (MD)](results/qwen4_bpw_curve_compare.md) · [BPW Curve (JSON)](results/qwen4_bpw_curve_compare.json) · [128K KV Sweep (MD)](results/qwen4_kv_sweep_compare.md) · [KV Sweep (JSON)](results/qwen4_kv_sweep_compare.json)
+- **Verified 1 KB Pointer Submissions & Agent Entry Points:** [submissions/](submissions/README.md) · [submissions/schema.json](submissions/schema.json) · [SKILL.md](SKILL.md) · [llms.txt](llms.txt)
 - **Compliance Canary:** `QUANTCLIFF_128K_EVAL_ONLY_CANARY_202612` (`eval_only: true`, non-training diagnostic benchmark)
 
 ## Four Evaluation Pillars
@@ -172,7 +173,39 @@ python3 -m quantcliff compare \
   --out-json compare.json
 ```
 
-### 4. `PrimeIntellect/verifiers` Adapter
+### 4. Diagnose Cliffs, Submit a 1 KB Pointer PR, or Export Every Eval Ever
+
+Generate a copy-paste **Markdown Cliff Diagnostic Card** (95% Wilson CIs, paired task-flip matrix, exact two-sided McNemar `p`-value, auto-verdict) and a zero-conflict 1 KB pointer receipt (pure Python stdlib):
+
+```bash
+python3 -m quantcliff diagnose \
+  --baseline eval_runs/qwen4-bf16.json \
+  --candidate eval_runs/qwen4-cand.json \
+  --trace eval_runs/qwen4-cand.ckpt.jsonl \
+  --model-sha <40-char-hf-sha> \
+  --baseline-sha <40-char-baseline-hf-sha> \
+  --engine vllm --quant-format NVFP4 --kv-cache-dtype bf16 \
+  --hardware "GCP G4 RTX PRO 6000 96GB" --submitter your-handle \
+  --emit-submission
+```
+
+Verify any pointer receipt offline at `$0` CPU cost (schema, canary, `infra_aborts == 0`, 40-char HF SHAs, and optional `--trace` exact SHA-256 + `<= 1e-6` pass@1 drift):
+
+```bash
+python3 -m quantcliff verify-submission --dir submissions
+```
+
+Export any QuantCliff report or comparison JSON into `Every Eval Ever` (`evaleval` v0.4.0) normalized JSONL (pure stdlib) or Apache Parquet (optional `pyarrow`):
+
+```bash
+python3 -m quantcliff export-eee \
+  --input results/qwen4_bpw_curve_compare.json \
+  --out quantcliff_eee.jsonl
+```
+
+See [submissions/README.md](submissions/README.md) for the zero-conflict PR rules and [SKILL.md](SKILL.md) / [llms.txt](llms.txt) for AI coding agent integration.
+
+### 5. `PrimeIntellect/verifiers` Adapter
 
 Deterministic programmatic grading is exposed via `quantcliff.verifiers_adapter`:
 
