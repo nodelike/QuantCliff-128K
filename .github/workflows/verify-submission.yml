@@ -44,4 +44,7 @@ jobs:
 
       - name: Run full stdlib unittest suite
         run: |
+          if command -v rustup >/dev/null 2>&1 && ! rustc --version >/dev/null 2>&1; then
+            rustup default stable
+          fi
           python3 -m unittest discover -s tests -v
