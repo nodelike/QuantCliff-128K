@@ -67,7 +67,7 @@ runpy.run_path({suite_path!r}, run_name="__main__")
 
 def _sandbox_env(tmpdir: Path) -> dict[str, str]:
     """Build a minimal allowlisted subprocess environment with zero inherited secrets."""
-    return {
+    env = {
         "PATH": os.environ.get("PATH", "/usr/bin:/bin"),
         "HOME": str(tmpdir),
         "TMPDIR": str(tmpdir),
@@ -78,6 +78,12 @@ def _sandbox_env(tmpdir: Path) -> dict[str, str]:
         "ALL_PROXY": "http://127.0.0.1:0",
         "NO_PROXY": "",
     }
+    rustup_home = os.environ.get("RUSTUP_HOME") or str(Path.home() / ".rustup")
+    if Path(rustup_home).is_dir():
+        env["RUSTUP_HOME"] = rustup_home
+    if os.environ.get("RUSTUP_TOOLCHAIN"):
+        env["RUSTUP_TOOLCHAIN"] = os.environ["RUSTUP_TOOLCHAIN"]
+    return env
 
 
 def _wrap_macos_sandbox(cmd: list[str]) -> list[str]:
